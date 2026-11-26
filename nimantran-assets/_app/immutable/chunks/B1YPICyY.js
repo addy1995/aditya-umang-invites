@@ -1,0 +1,1 @@
+import{t as e}from"./DzgPpF5z.js";var t=e=>!!e&&typeof e==`object`&&!Array.isArray(e);function n(e,r){let i={...e};for(let[e,a]of Object.entries(r))i[e]=t(a)&&t(i[e])?n(i[e],a):a;return i}function r(t,r){return Object.fromEntries(e.map(e=>[e,n(t[e],r(e,t[e]))]))}export{r as t};

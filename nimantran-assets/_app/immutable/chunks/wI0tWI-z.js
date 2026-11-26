@@ -1,0 +1,1 @@
+import{dt as e}from"./OJ6VSZUq.js";import{n as t,o as n,r,t as i}from"./CL9YFqT1.js";var a=e({now:Date.now()}),o={get value(){return i(a.now)},get onOffer(){return n(a.now)},get from(){return r()},of(e){return t(e,a.now)}};export{a as n,o as t};

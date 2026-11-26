@@ -1,0 +1,1 @@
+import{wt as e,xt as t}from"./OJ6VSZUq.js";var n=Symbol(`invite-mode`);function r(t){e(n,t)}function i(){return t(n)??`sample`}export{r as n,i as t};

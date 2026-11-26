@@ -1,0 +1,1 @@
+function e(e,t){return!e||typeof e!=`string`?e??``:e.replace(/\{([a-zA-Z0-9_]+)\}/g,(e,n)=>{let r=t[n];return r==null?e:String(r)})}export{e as t};

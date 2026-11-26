@@ -1,0 +1,101 @@
+const hotel = {
+  name: 'Delite Sarovar Portico',
+  address: 'Plot No. 17–18, Neelam Bata Road, AC Nagar, New Industrial Township, Faridabad, Haryana 121001',
+  map: 'https://maps.app.goo.gl/Hc4TM2345s1sSKup9?g_st=ic'
+};
+
+const weddingVenue = {
+  name: 'The Swaram by SK',
+  address: 'Plot No. 23, Riwajpur, opposite Puri Aman Villa, Sector 89, Faridabad, Haryana 121002',
+  map: 'https://maps.app.goo.gl/ub3n2jbe5FNJ97rd9?g_st=ic'
+};
+
+const baraat = '2027-01-18T19:00:00+05:30';
+
+const celebrations = [
+  {
+    kind: 'sangeet',
+    title: 'Ring Ceremony & Cocktail Night',
+    local: 'सगाई',
+    start: '2027-01-17T19:00:00+05:30',
+    blurb: 'Join us for the ring ceremony and a celebration with family and friends.',
+    venue: hotel.name,
+    place: hotel.address,
+    map: hotel.map
+  },
+  {
+    kind: 'haldi',
+    title: 'Haldi',
+    local: 'हल्दी',
+    start: '2027-01-18T12:00:00+05:30',
+    blurb: 'Join us for the haldi ceremony at noon.',
+    venue: hotel.name,
+    place: hotel.address,
+    map: hotel.map
+  },
+  {
+    kind: 'vows',
+    title: 'Wedding',
+    local: 'शुभ विवाह',
+    start: baraat,
+    blurb: 'Join us as Aditya and Umang celebrate their wedding.',
+    note: 'Baraat arrival at 7:00 PM.',
+    venue: weddingVenue.name,
+    place: weddingVenue.address,
+    map: weddingVenue.map
+  }
+];
+
+const groomParents = 'Son of Mrs. Rashmi Arora & Mr. Rajiv Arora';
+const groomGrandparents = 'Grandson of Late Kewal Krishan & Late Promila Arora';
+
+const familyWishes = [
+  'Malhotra family',
+  'Suneja family',
+  'Bhatia family',
+  'Khanna family'
+];
+
+const essentials = [
+  {
+    icon: 'stay',
+    title: 'Guest accommodation',
+    text: 'Guests will stay at Delite Sarovar Portico, Faridabad, where the Ring Ceremony & Cocktail Night and Haldi will take place.'
+  },
+  {
+    icon: 'gift',
+    title: 'With best compliments from',
+    text: familyWishes.map((name) => `• ${name}`).join('\n')
+  }
+];
+
+export const invitationTitle = 'Aditya Arora & Umang Goyal · Wedding Invitation';
+export const invitationDescription = 'Wedding invitation for Aditya Arora and Umang Goyal in Faridabad, 17–18 January 2027.';
+
+export function weddingFor(source) {
+  const family = source.theme === 'lifafa' ? { parents: groomParents, elders: groomGrandparents }
+    : { parents: groomParents + '\n' + groomGrandparents };
+  const { hi, tr, rsvp, ...design } = source;
+
+  return {
+    ...design,
+    slug: 'aditya-arora-umang-goyal-' + design.theme,
+    langs: design.langs ?? ['en', 'hi'],
+    order: 'groom-first',
+    groom: { name: 'Aditya', full: 'Aditya Arora', ...family },
+    bride: { name: 'Umang', full: 'Umang Goyal', parents: 'Daughter of Mrs. Gunjan Goyal & Mr. Ravi Goyal' },
+    city: 'Faridabad',
+    region: 'Haryana',
+    hashtag: '#AdityaWedsUmang',
+    countdownTo: baraat,
+    shloka: '॥ श्री गणेशाय नमः ॥',
+    shlokaMeaning: 'With the blessings of Shri Ganesha',
+    invitation: 'With the blessings of our elders, we request the pleasure of your company at our wedding.',
+    hosts: 'The Arora & Goyal families',
+    ceremonies: celebrations,
+    essentials,
+    story: [],
+    custom: { ...design.custom, engagement: false, hideEssentials: false },
+    blessingsOnly: true
+  };
+}

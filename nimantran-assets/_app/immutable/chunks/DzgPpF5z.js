@@ -1,0 +1,1 @@
+var e=[`en`,`hi`,`bn`,`te`,`ml`,`sd`,`gu`,`mr`,`ta`,`kn`],t=t=>typeof t==`string`&&e.includes(t);export{t as n,e as t};

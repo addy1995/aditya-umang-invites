@@ -1,0 +1,8 @@
+/* Preserve line breaks in wedding details rendered by the original themes. */
+.himadri .person p,
+.deepdaan .person p,
+.himadri .notes article p,
+.deepdaan .notes article p,
+.lifafa .notes .note p {
+  white-space: pre-line;
+}
