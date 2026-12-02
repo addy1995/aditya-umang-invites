@@ -79,6 +79,7 @@ export function weddingFor(source) {
 
   return {
     ...design,
+    ...(design.theme === 'himadri' ? { music: 'royal' } : {}),
     slug: 'aditya-arora-umang-goyal-' + design.theme,
     langs: design.langs ?? ['en', 'hi'],
     order: 'groom-first',
