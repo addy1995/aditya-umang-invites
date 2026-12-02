@@ -73,7 +73,8 @@ export const invitationTitle = 'Aditya Arora & Umang Goyal · Wedding Invitation
 export const invitationDescription = 'Wedding invitation for Aditya Arora and Umang Goyal in Faridabad, 17–18 January 2027.';
 
 export function weddingFor(source) {
-  const family = source.theme === 'lifafa' ? { parents: groomParents, elders: groomGrandparents }
+  const separateElders = source.theme === 'himadri' || source.theme === 'lifafa';
+  const family = separateElders ? { parents: groomParents, elders: groomGrandparents }
     : { parents: groomParents + '\n' + groomGrandparents };
   const { hi, tr, rsvp, ...design } = source;
 
@@ -96,7 +97,12 @@ export function weddingFor(source) {
     ceremonies: celebrations,
     essentials,
     story: [],
-    custom: { ...design.custom, engagement: false, hideEssentials: false },
+    custom: {
+      ...design.custom,
+      engagement: false,
+      hideEssentials: false,
+      ...(design.theme === 'himadri' ? { showElders: true } : {}),
+    },
     blessingsOnly: true
   };
 }
