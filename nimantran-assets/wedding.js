@@ -10,7 +10,7 @@ const weddingVenue = {
   map: 'https://maps.app.goo.gl/ub3n2jbe5FNJ97rd9?g_st=ic'
 };
 
-const baraat = '2027-01-18T19:00:00+05:30';
+const laavan = '2027-01-18T21:15:00+05:30';
 
 const celebrations = [
   {
@@ -25,21 +25,39 @@ const celebrations = [
   },
   {
     kind: 'haldi',
-    title: 'Haldi',
+    title: 'Haldi followed by lunch',
     local: 'हल्दी',
-    start: '2027-01-18T12:00:00+05:30',
-    blurb: 'Join us for the haldi ceremony at noon.',
+    start: '2027-01-18T11:15:00+05:30',
     venue: hotel.name,
     place: hotel.address,
     map: hotel.map
   },
   {
+    kind: 'mandap',
+    title: 'Sehrabandi',
+    start: '2027-01-18T16:15:00+05:30',
+    venue: hotel.name,
+    place: hotel.address,
+    map: hotel.map
+  },
+  {
+    kind: 'baraat',
+    title: 'Baraat departure',
+    start: '2027-01-18T17:15:00+05:30'
+  },
+  {
+    kind: 'mandap',
+    title: 'Jai Mala',
+    start: '2027-01-18T20:15:00+05:30',
+    venue: weddingVenue.name,
+    place: weddingVenue.address,
+    map: weddingVenue.map
+  },
+  {
     kind: 'vows',
-    title: 'Wedding',
-    local: 'शुभ विवाह',
-    start: baraat,
-    blurb: 'Join us as Aditya and Umang celebrate their wedding.',
-    note: 'Baraat arrival at 7:00 PM.',
+    title: 'Laavan',
+    start: laavan,
+    blurb: 'Taron ke chahhon me',
     venue: weddingVenue.name,
     place: weddingVenue.address,
     map: weddingVenue.map
@@ -60,7 +78,7 @@ const essentials = [
   {
     icon: 'stay',
     title: 'Guest accommodation',
-    text: 'Guests will stay at Delite Sarovar Portico, Faridabad, where the Ring Ceremony & Cocktail Night and Haldi will take place.'
+    text: 'Guests will stay at Delite Sarovar Portico, Faridabad. The Ring Ceremony & Cocktail Night, Haldi and Sehrabandi will take place there.'
   },
   {
     icon: 'gift',
@@ -89,7 +107,7 @@ export function weddingFor(source) {
     city: 'Faridabad',
     region: 'Haryana',
     hashtag: '#AdityaWedsUmang',
-    countdownTo: baraat,
+    countdownTo: laavan,
     shloka: '॥ श्री गणेशाय नमः ॥',
     shlokaMeaning: 'With the blessings of Shri Ganesha',
     invitation: 'With the blessings of our elders, we request the pleasure of your company at our wedding.',
