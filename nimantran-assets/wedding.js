@@ -93,8 +93,9 @@ const essentials = [
 
 export const invitationTitle = 'Aditya Arora & Umang Goyal · Wedding Invitation';
 export const invitationDescription = 'Wedding invitation for Aditya Arora and Umang Goyal in Faridabad, 17–18 January 2027.';
+export const weddingDayDescription = 'Wedding invitation for Aditya Arora and Umang Goyal in Faridabad on 18 January 2027.';
 
-export function weddingFor(source) {
+export function weddingFor(source, { weddingDayOnly = false } = {}) {
   const separateElders = source.theme === 'himadri' || source.theme === 'lifafa';
   const family = separateElders ? { parents: groomParents, elders: groomGrandparents }
     : { parents: groomParents + '\n' + groomGrandparents };
@@ -103,7 +104,7 @@ export function weddingFor(source) {
   return {
     ...design,
     ...(design.theme === 'himadri' ? { music: 'royal' } : {}),
-    slug: 'aditya-arora-umang-goyal-' + design.theme,
+    slug: 'aditya-arora-umang-goyal-' + design.theme + (weddingDayOnly ? '-wedding-day' : ''),
     langs: design.langs ?? ['en', 'hi'],
     order: 'groom-first',
     groom: { name: 'Aditya', full: 'Aditya Arora', ...family },
@@ -116,14 +117,17 @@ export function weddingFor(source) {
     shlokaMeaning: 'With the blessings of Shri Ganesha',
     invitation: 'With the blessings of our elders, we request the pleasure of your company at our wedding.',
     hosts: 'The Arora & Goyal families',
-    ceremonies: celebrations,
-    essentials,
+    ceremonies: weddingDayOnly
+      ? celebrations.filter(({ start }) => start.slice(0, 10) === baraatDeparture.slice(0, 10))
+      : celebrations,
+    essentials: weddingDayOnly ? essentials.filter(({ icon }) => icon !== 'stay') : essentials,
     story: [],
     custom: {
       ...design.custom,
       engagement: false,
       hideEssentials: false,
       ...(design.theme === 'himadri' ? { showElders: true, mainCeremonyKind: 'vows' } : {}),
+      ...(weddingDayOnly ? { calendarLegend: 'Circled: the wedding day.' } : {}),
     },
     blessingsOnly: true
   };
