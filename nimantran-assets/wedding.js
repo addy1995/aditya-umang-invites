@@ -10,7 +10,7 @@ const weddingVenue = {
   map: 'https://maps.app.goo.gl/ub3n2jbe5FNJ97rd9?g_st=ic'
 };
 
-const laavan = '2027-01-18T21:15:00+05:30';
+const baraatDeparture = '2027-01-18T17:15:00+05:30';
 
 const celebrations = [
   {
@@ -43,7 +43,7 @@ const celebrations = [
   {
     kind: 'baraat',
     title: 'Baraat departure',
-    start: '2027-01-18T17:15:00+05:30'
+    start: baraatDeparture
   },
   {
     kind: 'mandap',
@@ -56,8 +56,8 @@ const celebrations = [
   {
     kind: 'vows',
     title: 'Laavan',
-    start: laavan,
-    blurb: 'Taron ke chahhon me',
+    start: '2027-01-18T21:15:00+05:30',
+    timeLabel: 'taaron ke chhaon mai',
     venue: weddingVenue.name,
     place: weddingVenue.address,
     map: weddingVenue.map
@@ -107,7 +107,7 @@ export function weddingFor(source) {
     city: 'Faridabad',
     region: 'Haryana',
     hashtag: '#AdityaWedsUmang',
-    countdownTo: laavan,
+    countdownTo: baraatDeparture,
     shloka: '॥ श्री गणेशाय नमः ॥',
     shlokaMeaning: 'With the blessings of Shri Ganesha',
     invitation: 'With the blessings of our elders, we request the pleasure of your company at our wedding.',
@@ -119,7 +119,7 @@ export function weddingFor(source) {
       ...design.custom,
       engagement: false,
       hideEssentials: false,
-      ...(design.theme === 'himadri' ? { showElders: true } : {}),
+      ...(design.theme === 'himadri' ? { showElders: true, mainCeremonyKind: 'vows' } : {}),
     },
     blessingsOnly: true
   };
