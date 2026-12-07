@@ -78,6 +78,12 @@ const celebrations = [
   laavan
 ];
 
+const brideHome = {
+  venue: 'Bride’s home',
+  place: 'House No. 78, Sector 9, Faridabad',
+  map: 'https://maps.app.goo.gl/ztaHYJVT7gSah1WEA?g_st=ic'
+};
+
 const brideCelebrations = [
   {
     kind: 'mehendi',
@@ -85,9 +91,7 @@ const brideCelebrations = [
     local: 'मेहंदी',
     start: '2027-01-16T00:00:00+05:30',
     dateOnly: true,
-    venue: 'Bride’s home',
-    place: 'House No. 78, Sector 9, Faridabad',
-    map: 'https://maps.app.goo.gl/ztaHYJVT7gSah1WEA?g_st=ic'
+    ...brideHome
   },
   { ...cocktail, title: 'Cocktail Party' },
   {
@@ -95,7 +99,8 @@ const brideCelebrations = [
     title: 'Haldi',
     local: 'हल्दी',
     start: '2027-01-17T23:15:00+05:30',
-    includeInWeddingDayInvite: true
+    includeInWeddingDayInvite: true,
+    ...brideHome
   },
   {
     kind: 'baraat',
