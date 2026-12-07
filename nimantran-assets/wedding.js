@@ -93,15 +93,15 @@ const brideCelebrations = [
     dateOnly: true,
     ...brideHome
   },
-  { ...cocktail, title: 'Cocktail Party' },
   {
     kind: 'haldi',
     title: 'Haldi',
     local: 'हल्दी',
-    start: '2027-01-17T23:15:00+05:30',
+    start: '2027-01-17T11:15:00+05:30',
     includeInWeddingDayInvite: true,
     ...brideHome
   },
+  { ...cocktail, title: 'Cocktail Party' },
   {
     kind: 'baraat',
     title: 'Baraat arrival',
