@@ -162,7 +162,12 @@ export function weddingFor(source, { weddingDayOnly = false, brideSide = false }
     langs: design.langs ?? ['en', 'hi'],
     order: brideSide ? 'bride-first' : 'groom-first',
     groom: { name: 'Aditya', full: 'Aditya Arora', ...family },
-    bride: { name: 'Umang', full: 'Umang Goyal', parents: 'Daughter of Mrs. Gunjan Goyal & Mr. Ravi Goyal' },
+    bride: {
+      name: 'Umang',
+      full: 'Umang Goyal',
+      parents: 'Daughter of Mrs. Gunjan Goyal & Mr. Ravi Goyal',
+      elders: 'Granddaughter of Late O.P. Goel & Late Rajrani Goel'
+    },
     city: 'Faridabad',
     region: 'Haryana',
     hashtag: brideSide ? '#UmangWedsAditya' : '#AdityaWedsUmang',
