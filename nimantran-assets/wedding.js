@@ -91,6 +91,13 @@ const brideCelebrations = [
   },
   { ...cocktail, title: 'Cocktail Party' },
   {
+    kind: 'haldi',
+    title: 'Haldi',
+    local: 'हल्दी',
+    start: '2027-01-17T23:15:00+05:30',
+    includeInWeddingDayInvite: true
+  },
+  {
     kind: 'baraat',
     title: 'Baraat arrival',
     start: baraatArrival,
@@ -130,7 +137,7 @@ export const invitationDescription = 'Wedding invitation for Aditya Arora and Um
 export const weddingDayDescription = 'Wedding invitation for Aditya Arora and Umang Goyal in Faridabad on 18 January 2027.';
 export const brideInvitationTitle = 'Umang Goyal & Aditya Arora · Wedding Invitation';
 export const brideInvitationDescription = 'Wedding invitation for Umang Goyal and Aditya Arora in Faridabad, 16–18 January 2027.';
-export const brideWeddingDayDescription = 'Wedding invitation for Umang Goyal and Aditya Arora in Faridabad on 18 January 2027.';
+export const brideWeddingDayDescription = 'Wedding invitation for Umang Goyal and Aditya Arora in Faridabad, with Haldi on 17 January and the wedding on 18 January 2027.';
 
 export function weddingFor(source, { weddingDayOnly = false, brideSide = false } = {}) {
   const separateElders = source.theme === 'himadri' || source.theme === 'lifafa';
@@ -138,6 +145,9 @@ export function weddingFor(source, { weddingDayOnly = false, brideSide = false }
     : { parents: groomParents + '\n' + groomGrandparents };
   const { hi, tr, rsvp, ...design } = source;
   const schedule = brideSide ? brideCelebrations : celebrations;
+  const ceremonies = weddingDayOnly
+    ? schedule.filter(({ start, includeInWeddingDayInvite }) => includeInWeddingDayInvite || start.slice(0, 10) === weddingDate)
+    : schedule;
   const guestNotes = brideSide ? [] : essentials;
 
   return {
@@ -156,9 +166,7 @@ export function weddingFor(source, { weddingDayOnly = false, brideSide = false }
     shlokaMeaning: 'With the blessings of Shri Ganesha',
     invitation: 'With the blessings of our elders, we request the pleasure of your company at our wedding.',
     hosts: brideSide ? 'The Goyal & Arora families' : 'The Arora & Goyal families',
-    ceremonies: weddingDayOnly
-      ? schedule.filter(({ start }) => start.slice(0, 10) === weddingDate)
-      : schedule,
+    ceremonies,
     essentials: weddingDayOnly ? guestNotes.filter(({ icon }) => icon !== 'stay') : guestNotes,
     story: [],
     custom: {
@@ -166,7 +174,9 @@ export function weddingFor(source, { weddingDayOnly = false, brideSide = false }
       engagement: false,
       hideEssentials: false,
       ...(design.theme === 'himadri' ? { showElders: true, mainCeremonyKind: 'vows' } : {}),
-      ...(weddingDayOnly ? { calendarLegend: 'Circled: the wedding day.' } : {}),
+      ...(ceremonies.every(({ start }) => start.slice(0, 10) === weddingDate)
+        ? { calendarLegend: 'Circled: the wedding day.' }
+        : {}),
     },
     blessingsOnly: true
   };
