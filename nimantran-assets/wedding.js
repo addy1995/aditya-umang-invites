@@ -43,7 +43,11 @@ const celebrations = [
   {
     kind: 'baraat',
     title: 'Baraat departure',
-    start: baraatDeparture
+    start: baraatDeparture,
+    venue: hotel.name,
+    place: hotel.address,
+    map: hotel.map,
+    note: '(Baraat arrival around 7:00 PM at The Swaram by SK)'
   },
   {
     kind: 'mandap',
